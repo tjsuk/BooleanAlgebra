@@ -38,14 +38,27 @@ On macOS/Linux, activate with `source .venv/bin/activate` instead.
 
 ## Running the notebook
 
+Run these two commands each time. The first **resets the whole notebook** by clearing every saved
+result, and the second opens it, so you always start with a clean copy:
+
 ```bash
+.venv\Scripts\jupyter-nbconvert.exe --clear-output --inplace boolean_algebra_guide.ipynb
 .venv\Scripts\jupyter-lab.exe boolean_algebra_guide.ipynb
 ```
 
-(macOS/Linux: `.venv/bin/jupyter-lab boolean_algebra_guide.ipynb`)
+(macOS/Linux: use `.venv/bin/jupyter-nbconvert` and `.venv/bin/jupyter-lab` instead.)
 
-Run the cells from top to bottom. It works offline and finishes in a few seconds. The notebook is
-saved with its results, so you can also read it without running anything.
+Close the notebook before running the reset; otherwise, saving the open copy can bring the old
+results back. The reset clears results only. It keeps the text, the code and any exercise answers
+you have saved.
+
+Then run the cells from top to bottom. The notebook works offline and finishes in a few seconds.
+
+### Resetting while the notebook is open
+
+In Jupyter Lab, choose **Kernel → Restart Kernel and Clear Outputs of All Cells**. This clears the
+results and also makes Python forget everything it has run, so start again from the first cell. To
+reset and run everything in one go, choose **Kernel → Restart Kernel and Run All Cells** instead.
 
 ## Proving your own conditions
 
